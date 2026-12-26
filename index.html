@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBE Teacher Hub Kenya - Lesson Plans, Schemes, Exams</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f5f2;color:#222}
+header{background:#0b6b3a;color:#fff;padding:18px;text-align:center}
+header h1{margin:0;font-size:22px} header p{margin:5px 0 0;opacity:.9}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;background:#fff;padding:10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+nav button{border:1px solid #0b6b3a;background:#fff;color:#0b6b3a;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active,nav button:hover{background:#0b6b3a;color:#fff}
+.wrap{max-width:1050px;margin:auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{margin-top:0;color:#0b6b3a} h3{color:#333}
+label{display:block;font-weight:bold;margin:12px 0 5px;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+textarea{min-height:70px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:650px){.grid2{grid-template-columns:1fr}}
+.btn{background:#0b6b3a;color:#fff;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
+.btn2{background:#ff7a00}.btn3{background:#222}.btnSmall{width:auto;padding:8px 12px;font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left} th{background:#eef6f0}
+.preview{border:2px dashed #0b6b3a;padding:16px;background:#fffdf5;margin-top:14px;white-space:pre-wrap}
+.lock{border:3px solid #ff7a00;background:#fff7ed}
+.badge{background:#ff7a00;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px}
+.paybox{background:#e8f5ee;border:2px solid #0b6b3a;padding:14px;border-radius:10px;text-align:center}
+.paybox b{font-size:22px;letter-spacing:2px}
+.codeBox{background:#111;color:#0f0;padding:12px;text-align:center;font-size:20px;letter-spacing:2px;border-radius:8px;margin:10px 0}
+.small{font-size:13px;color:#666}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>🇰🇪 CBE TEACHER HUB</h1>
+<p>Lesson Plans • Schemes of Work • Exams • Timetables • Resources | CBE Aligned</p>
+<p><span class="badge">100 BOB PER TERM</span> &nbsp; Paybill 400200 &nbsp; Acc 1120152</p>
+</header>
+
+<nav>
+<button onclick="showTab('pay',this)" class="active">💳 Pay / Unlock</button>
+<button onclick="showTab('lesson',this)">📝 Lesson Plan</button>
+<button onclick="showTab('scheme',this)">📚 Scheme of Work</button>
+<button onclick="showTab('exam',this)">📄 Exam Maker</button>
+<button onclick="showTab('timetable',this)">🕒 Timetable</button>
+<button onclick="showTab('admin',this)">🔐 Admin</button>
+</nav>
+
+<div class="wrap">
+
+<!-- PAY -->
+<div id="pay" class="card lock">
+<h2>🔒 Unlock For This Term - Ksh 100</h2>
+<p id="lockStatus">Status: <b style="color:red">LOCKED</b> - Pay to unlock all tools.</p>
+<div class="paybox">
+<p>STEP 1: Pay via M-PESA</p>
+<b>Paybill: 400200</b><br>
+<b>Account: 1120152</b><br>
+<p>Amount: <b>Ksh 100</b></p>
+<p class="small">Go to M-PESA > Lipa na M-PESA > Paybill > Enter 400200 > Account 1120152 > Amount 100 > PIN</p>
+<button class="btn btn2" onclick="alert('Go to M-PESA > Paybill 400200 > Account 1120152 > 100 Bob')">📱 I Have Paid - Show Me How To Pay</button>
+</div>
+<h3>STEP 2: Submit Your M-PESA Code</h3>
+<label>Your Phone Number</label><input id="payPhone" placeholder="e.g. 0722 123456">
+<label>M-PESA Confirmation Code (e.g. QK7X...)</label><input id="mpesaCode" placeholder="Paste code from SMS">
+<button class="btn" onclick="submitPayment()">Submit For Verification</button>
+<p class="small">After you submit, WhatsApp the seller your M-PESA code. You will be given a Unique Access Code.</p>
+<h3>STEP 3: Enter Your Unique Access Code</h3>
+<label>Unique Code</label><input id="accessCode" placeholder="e.g. CBE-XXXX-TERM1">
+<button class="btn btn2" onclick="unlockWithCode()">Unlock My Account ✅</button>
+<div id="myCodes"></div>
+</div>
+
+<!-- LESSON PLAN -->
+<div id="lesson" class="card hidden">
+<h2>📝 CBE Lesson Plan Maker</h2>
+<div class="grid2">
+<div><label>Teacher Name</label><input id="lpTeacher" placeholder="Your name"></div>
+<div><label>School</label><input id="lpSchool" placeholder="School name"></div>
+<div><label>Grade / Class</label><select id="lpGrade"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>PP1</option><option>PP2</option></select></div>
+<div><label>Learning Area</label><select id="lpSubject"><option>English</option><option>Kiswahili</option><option>Mathematics</option><option>Science & Technology</option><option>Social Studies</option><option>CRE</option><option>IRE</option><option>Creative Arts</option><option>Physical Education</option><option>Pre-Technical Studies</option></select></div>
+<div><label>Strand</label><input id="lpStrand" placeholder="e.g. Numbers"></div>
+<div><label>Sub-Strand / Topic</label><input id="lpTopic" placeholder="e.g. Addition"></div>
+<div><label>Date</label><input type="date" id="lpDate"></div>
+<div><label>Duration</label><input id="lpTime" value="40 minutes"></div>
+</div>
+
+<h3>🎯 Lesson Learning Outcomes (Must be 3)</h3>
+<label>1. Knowledge Based</label><textarea id="lo1" placeholder="By the end of the lesson, the learner should be able to explain / identify / describe..."></textarea>
+<label>2. Skill Based</label><textarea id="lo2" placeholder="By the end of the lesson, the learner should be able to demonstrate / perform / solve..."></textarea>
+<label>3. Attitude Based</label><textarea id="lo3" placeholder="By the end of the lesson, the learner should be able to appreciate / value / show respect for..."></textarea>
+
+<h3>🧩 Learning Experiences (Must be 4 - Linked to Knowledge & Skill ONLY)</h3>
+<p class="small">Do NOT link these to Attitude. Link each to Outcome 1 or 2.</p>
+<label>Experience 1 - Linked to:</label><select id="le1link"><option>Outcome 1 - Knowledge</option><option>Outcome 2 - Skill</option></select><textarea id="le1" placeholder="e.g. Learners discuss in groups..."></textarea>
+<label>Experience 2 - Linked to:</label><select id="le2link"><option>Outcome 1 - Knowledge</option><option>Outcome 2 - Skill</option></select><textarea id="le2" placeholder="e.g. Learners observe pictures..."></textarea>
+<label>Experience 3 - Linked to:</label><select id="le3link"><option>Outcome 1 - Knowledge</option><option>Outcome 2 - Skill</option></select><textarea id="le3" placeholder="e.g. Learners practise in pairs..."></textarea>
+<label>Experience 4 - Linked to:</label><select id="le4link"><option>Outcome 1 - Knowledge</option><option>Outcome 2 - Skill</option></select><textarea id="le4" placeholder="e.g. Learners present their work..."></textarea>
+
+<label>Learning Resources</label><textarea id="lpRes" placeholder="Charts, textbooks, digital devices..."></textarea>
+<label>Assessment / Reflection</label><textarea id="lpAssess" placeholder="Oral questions, observation, written exercise..."></textarea>
+<button class="btn" onclick="makeLesson()">Generate Lesson Plan</button>
+<button class="btn btn3" onclick="downloadDoc('lessonPreview','Lesson_Plan.doc')">⬇️ Download as Word (Editable)</button>
+<div id="lessonPreview" class="preview">Your lesson plan will appear here...</div>
+</div>
+
+<!-- SCHEME -->
+<div id="scheme" class="card hidden">
+<h2>📚 Scheme of Work Maker - CBE</h2>
+<div class="grid2">
+<div><label>Grade</label><input id="schGrade" value="Grade 5"></div>
+<div><label>Learning Area</label><input id="schSubject" value="Mathematics"></div>
+<div><label>Term</label><select id="schTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+<div><label>Teacher</label><input id="schTeacher" placeholder="Name"></div>
+</div>
+<table id="schemeTable"><tr><th>Week</th><th>Strand / Topic</th><th>Learning Outcomes (K,S,A)</th><th>Learning Experiences (4)</th><th>Resources</th><th>Assessment</th></tr>
+<tr><td contenteditable="true">1</td><td contenteditable="true">Numbers</td><td contenteditable="true">Knowledge, Skill, Attitude...</td><td contenteditable="true">1... 2... 3... 4...</td><td contenteditable="true">Charts</td><td contenteditable="true">Oral Qs</td></tr>
+</table>
+<button class="btn btnSmall" onclick="addSchemeRow()">+ Add Week</button>
+<button class="btn" onclick="makeScheme()">Generate Scheme Preview</button>
+<button class="btn btn3" onclick="downloadDoc('schemePreview','Scheme_of_Work.doc')">⬇️ Download as Word</button>
+<div id="schemePreview" class="preview">Scheme preview here...</div>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="card hidden">
+<h2>📄 Exam Maker</h2>
+<div class="grid2">
+<div><label>School</label><input id="exSchool" placeholder="School"></div>
+<div><label>Subject</label><input id="exSubject" value="English"></div>
+<div><label>Grade</label><input id="exGrade" value="Grade 5"></div>
+<div><label>Term / Exam Title</label><input id="exTitle" value="End of Term 1 Exam"></div>
+<div><label>Time</label><input id="exTime" value="1 Hour"></div>
+<div><label>Total Marks</label><input id="exMarks" value="30"></div>
+</div>
+<label>Questions (One per line - Format: Question | Marks)</label>
+<textarea id="exQs" style="min-height:160px" placeholder="What is 2+2? | 2&#10;Name three animals | 3&#10;Write a sentence about... | 5"></textarea>
+<button class="btn" onclick="makeExam()">Generate Exam</button>
+<button class="btn btn3" onclick="downloadDoc('examPreview','Exam.doc')">⬇️ Download as Word</button>
+<div id="examPreview" class="preview">Exam preview here...</div>
+</div>
+
+<!-- TIMETABLE -->
+<div id="timetable" class="card hidden">
+<h2>🕒 Timetable Maker</h2>
+<p class="small">Click any cell to edit. Then download.</p>
+<table id="ttTable"><tr><th>Time</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr>
+<tr><td>8:00-8:40</td><td contenteditable="true">Maths</td><td contenteditable="true">Eng</td><td contenteditable="true">Kisw</td><td contenteditable="true">Sci</td><td contenteditable="true">SST</td></tr>
+<tr><td>8:40-9:20</td><td contenteditable="true">Eng</td><td contenteditable="true">Maths</td><td contenteditable="true">Sci</td><td contenteditable="true">CRE</td><td contenteditable="true">PE</td></tr>
+<tr><td>9:20-10:00</td><td contenteditable="true">Kisw</td><td contenteditable="true">SST</td><td contenteditable="true">Maths</td><td contenteditable="true">Eng</td><td contenteditable="true">Art</td></tr>
+</table>
+<button class="btn btnSmall" onclick="addTTRow()">+ Add Lesson</button>
+<button class="btn btn3" onclick="downloadDoc('ttTable','Timetable.doc')">⬇️ Download Timetable</button>
+<button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="card hidden">
+<h2>🔐 Admin - For YOU Only (Seller)</h2>
+<p class="small">Default Admin Password: <b>admin123</b> - Change it in the code before you publish.</p>
+<label>Admin Password</label><input type="password" id="adminPass" placeholder="Enter admin123">
+<button class="btn" onclick="unlockAdmin()">Open Admin Panel</button>
+<div id="adminPanel" class="hidden">
+<h3>Pending Payments (Teachers who submitted M-PESA code)</h3>
+<div id="pendingList"></div>
+<h3>Generate Unique Code</h3>
+<label>Teacher Phone / Name</label><input id="genName" placeholder="0722... / Name">
+<label>Term</label><select id="genTerm"><option>TERM1</option><option>TERM2</option><option>TERM3</option></select>
+<button class="btn btn2" onclick="generateCode()">Generate Unique Code</button>
+<div id="genResult" class="codeBox">Code will appear here</div>
+<h3>All Active Codes</h3><div id="allCodes"></div>
+</div>
+</div>
+
+</div>
+<script>
+const ADMIN_PASS="admin123";
+let codes=JSON.parse(localStorage.getItem('cbe_codes')||'[]');
+let pendings=JSON.parse(localStorage.getItem('cbe_pending')||'[]');
+function showTab(id,btn){document.querySelectorAll('.wrap > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function checkLock(){let unlocked=localStorage.getItem('cbe_unlocked');document.getElementById('lockStatus').innerHTML=unlocked?'<b style="color:green">UNLOCKED ✅ - You can use all tools</b>':'Status: <b style="color:red">LOCKED</b> - Pay to unlock';}
+checkLock();
+function submitPayment(){let ph=document.getElementById('payPhone').value,code=document.getElementById('mpesaCode').value.trim().toUpperCase();if(!ph||!code){alert('Enter phone and M-PESA code');return;}pendings.push({phone:ph,code:code,date:new Date().toLocaleString()});localStorage.setItem('cbe_pending',JSON.stringify(pendings));alert('Submitted! Now WhatsApp the seller your code: '+code+' . You will get your Unique Access Code.');document.getElementById('myCodes').innerHTML='<p>Your submitted code: <b>'+code+'</b> - Waiting for approval.</p>';}
+function unlockWithCode(){let c=document.getElementById('accessCode').value.trim().toUpperCase();let found=codes.find(x=>x.code===c);if(found){localStorage.setItem('cbe_unlocked','yes');checkLock();alert('Welcome! Unlocked for '+found.term);}else alert('Wrong code. Check with seller.');}
+function unlockAdmin(){if(document.getElementById('adminPass').value===ADMIN_PASS){document.getElementById('adminPanel').classList.remove('hidden');renderAdmin();}else alert('Wrong password');}
+function renderAdmin(){document.getElementById('pendingList').innerHTML=pendings.length?pendings.map((p,i)=>'<p>'+p.phone+' - <b>'+p.code+'</b> - '+p.date+' <button onclick="approvePending('+i+')">Approve & Generate</button></p>').join(''):'No pending payments yet.';document.getElementById('allCodes').innerHTML=codes.map(c=>'<p><b>'+c.code+'</b> - '+c.name+' - '+c.term+'</p>').join('')||'No codes yet.';}
+function approvePending(i){document.getElementById('genName').value=pendings[i].phone;generateCode();pendings.splice(i,1);localStorage.setItem('cbe_pending',JSON.stringify(pendings));renderAdmin();}
+function generateCode(){let name=document.getElementById('genName').value||'Teacher';let term=document.getElementById('genTerm').value;let code='CBE-'+Math.random().toString(36).substring(2,6).toUpperCase()+'-'+term;codes.push({code:code,name:name,term:term});localStorage.setItem('cbe_codes',JSON.stringify(codes));document.getElementById('genResult').innerText=code;renderAdmin();alert('Send this to teacher: '+code);}
+function makeLesson(){
+let t=`CBE LESSON PLAN\nSchool: ${lpSchool.value} | Teacher: ${lpTeacher.value} | Grade: ${lpGrade.value}\nLearning Area: ${lpSubject.value} | Strand: ${lpStrand.value} | Topic: ${lpTopic.value}\nDate: ${lpDate.value} | Duration: ${lpTime.value}\n\nLESSON LEARNING OUTCOMES (3):\n1. KNOWLEDGE: ${lo1.value}\n2. SKILL: ${lo2.value}\n3. ATTITUDE: ${lo3.value}\n\nLEARNING EXPERIENCES (4 - Linked to Knowledge & Skill ONLY, NOT Attitude):\n1. [${le1link.value}] ${le1.value}\n2. [${le2link.value}] ${le2.value}\n3. [${le3link.value}] ${le3.value}\n4. [${le4link.value}] ${le4.value}\n\nResources: ${lpRes.value}\nAssessment: ${lpAssess.value}`;
+document.getElementById('lessonPreview').innerText=t;
+}
+function addSchemeRow(){let tbl=document.getElementById('schemeTable');let r=tbl.insertRow();r.innerHTML='<td contenteditable="true">2</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>';}
+function makeScheme(){let rows=[...document.querySelectorAll('#schemeTable tr')].map(tr=>[...tr.cells].map(c=>c.innerText).join(' | ')).join('\n');document.getElementById('schemePreview').innerText=`SCHEME OF WORK - CBE\nGrade: ${schGrade.value} | Subject: ${schSubject.value} | Term: ${schTerm.value} | Teacher: ${schTeacher.value}\n\n${rows}`;}
+function makeExam(){let qs=document.getElementById('exQs').value.split('\n').filter(x=>x.trim());let out=`${exSchool.value}\n${exTitle.value} - ${exSubject.value} - ${exGrade.value}\nTime: ${exTime.value} | Total Marks: ${exMarks.value}\n\nName: __________________ Class: ______ Date: ______\nINSTRUCTIONS: Answer all questions.\n\n`;qs.forEach((q,i)=>{let parts=q.split('|');out+=`${i+1}. ${parts[0].trim()}  [${parts[1]?parts[1].trim():'2'} marks]\n\n`;});document.getElementById('examPreview').innerText=out;}
+function addTTRow(){let tbl=document.getElementById('ttTable');let r=tbl.insertRow();r.innerHTML='<td contenteditable="true">10:00-10:40</td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td><td contenteditable="true"></td>';}
+function downloadDoc(id,filename){let content=document.getElementById(id).innerText||document.getElementById(id).innerHTML;let blob=new Blob(['<html><body>'+content.replace(/\n/g,'<br>')+'</body></html>'],{type:'application/msword'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();}
+</script>
+</body>
+</html>
